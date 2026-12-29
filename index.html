@@ -2,171 +2,547 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Naomi Murachi | AI for Smart Land Use</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,
-    <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
-      <circle cx='16' cy='16' r='15' fill='%232E8B57' />
-      <circle cx='16' cy='16' r='12' fill='%23E0F8D8' />
-      <path d='M16 8 Q13 16 16 24 Q19 16 16 8' fill='%23A4D3A2' opacity='0.6'/>
-      <circle cx='16' cy='12' r='1.5' fill='%23556B2F' />
-      <circle cx='12.5' cy='18' r='1.5' fill='%23556B2F' />
-      <circle cx='19.5' cy='18' r='1.5' fill='%23556B2F' />
-    </svg>
-  ">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Naomi Murachi — Applied AI & Cloud Engineer specialising in trustworthy machine learning, spatio-temporal modelling, and sustainable land-use decision systems in New Zealand." />
+  <title>Naomi Murachi | Applied AI &amp; Cloud Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14.5' fill='%2343a86b' stroke='%232c7a4d' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='11.5' fill='%23eafce9'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='%23cff3da'/%3E%3Cellipse cx='16' cy='11' rx='1.3' ry='2.5' fill='%23fff6bf'/%3E%3Cellipse cx='11.6' cy='18.5' rx='1.3' ry='2.5' transform='rotate(60 11.6 18.5)' fill='%23fff6bf'/%3E%3Cellipse cx='20.4' cy='18.5' rx='1.3' ry='2.5' transform='rotate(-60 20.4 18.5)' fill='%23fff6bf'/%3E%3C/svg%3E" />
+
   <style>
     :root {
-      --primary-green: #2ecc71;
-      --deep-forest: #1b4d3e;
-      --sky-blue: #3498db;
-      --light-mint: #f0fff4;
-      --text-main: #2c3e50;
-      --accent-gray: #f8fafc;
+      --cuke-rind-dark: #256b45;
+      --cuke-rind: #43a86b;
+      --cuke-fresh: #6fd194;
+      --cuke-flesh: #eafce9;
+      --cuke-bg: #f5fdf6;
+      --cuke-seed: #fff8cf;
+      --cuke-blossom: #ffd859;
+      --card-soft: #f8fef9;
+      --text-main: #2d4338;
+      --text-muted: #5a7467;
+      --border-soft: #d7efe0;
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Nunito', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
       margin: 0;
       padding: 0;
-      line-height: 1.7;
-      background: var(--light-mint);
+      line-height: 1.75;
+      background-color: var(--cuke-bg);
+      background-image:
+        radial-gradient(rgba(111, 209, 148, 0.22) 2px, transparent 2px),
+        radial-gradient(rgba(255, 216, 89, 0.22) 2px, transparent 2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
       color: var(--text-main);
     }
 
+    /* Header with soft cucumber wave */
     header {
-      background: linear-gradient(135deg, var(--deep-forest) 0%, #27ae60 100%);
+      position: relative;
+      background: linear-gradient(150deg, #358f59 0%, #59c481 55%, #8de0aa 100%);
       color: #ffffff;
-      padding: 5rem 2rem;
+      padding: 4.2rem 1.8rem 6.8rem;
       text-align: center;
-      clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+      overflow: hidden;
+    }
+
+    header::before,
+    header::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    header::before {
+      width: 240px;
+      height: 240px;
+      top: -80px;
+      left: -60px;
+      border: 14px solid rgba(255, 255, 255, 0.14);
+    }
+
+    header::after {
+      width: 190px;
+      height: 190px;
+      top: 20px;
+      right: -55px;
+      border: 12px solid rgba(255, 248, 207, 0.18);
     }
 
     header h1 {
+      font-family: 'Quicksand', 'Nunito', sans-serif;
       margin: 0;
-      font-size: 3rem;
+      font-size: 2.85rem;
       font-weight: 700;
-      letter-spacing: -1px;
+      letter-spacing: 0.3px;
+      text-shadow: 0 2px 10px rgba(37, 107, 69, 0.2);
     }
 
-    header p {
-      font-size: 1.3rem;
-      opacity: 0.95;
+    header .subtitle {
+      font-size: 1.2rem;
+      opacity: 0.98;
       max-width: 700px;
-      margin: 1rem auto 0;
+      margin: 0.6rem auto 0;
+      font-weight: 700;
     }
 
-    section {
-      max-width: 900px;
-      margin: -3rem auto 4rem;
-      padding: 3rem;
+    header .location {
+      font-size: 0.94rem;
+      opacity: 0.92;
+      margin-top: 0.45rem;
+    }
+
+    .header-links {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 11px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .header-btn {
+      display: inline-block;
+      padding: 0.55rem 1.3rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      backdrop-filter: blur(4px);
+      transition: all 0.25s ease;
+    }
+
+    .header-btn:hover {
+      background: var(--cuke-seed);
+      border-color: var(--cuke-blossom);
+      color: var(--cuke-rind-dark);
+      text-decoration: none;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 6px 14px rgba(37, 107, 69, 0.18);
+    }
+
+    .header-wave {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 54px;
+      display: block;
+    }
+
+    /* Main Container */
+    main {
+      position: relative;
+      z-index: 3;
+      max-width: 960px;
+      margin: -3.2rem auto 4rem;
+      padding: 2.8rem 3rem;
       background: #ffffff;
-      border-radius: 15px;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+      border-radius: 28px;
+      border: 2px solid var(--border-soft);
+      box-shadow: 0 18px 40px rgba(67, 168, 107, 0.11);
     }
 
     h2 {
-      color: var(--deep-forest);
-      font-size: 1.8rem;
-      border-left: 5px solid var(--primary-green);
-      padding-left: 1rem;
-      margin-top: 2.5rem;
+      font-family: 'Quicksand', 'Nunito', sans-serif;
+      color: var(--cuke-rind-dark);
+      font-size: 1.62rem;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-top: 2.7rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px dashed var(--border-soft);
+    }
+
+    h2:first-of-type {
+      margin-top: 0;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2343a86b'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23eafce9'/%3E%3Ccircle cx='16' cy='16' r='7.2' fill='%23c8f1d4'/%3E%3Cellipse cx='16' cy='11.2' rx='1.2' ry='2.4' fill='%23fff6bf'/%3E%3Cellipse cx='11.8' cy='18.4' rx='1.2' ry='2.4' transform='rotate(60 11.8 18.4)' fill='%23fff6bf'/%3E%3Cellipse cx='20.2' cy='18.4' rx='1.2' ry='2.4' transform='rotate(-60 20.2 18.4)' fill='%23fff6bf'/%3E%3C/svg%3E");
+    }
+
+    /* Quick Info Strip */
+    .quick-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      background: linear-gradient(135deg, var(--cuke-flesh) 0%, #f6fef7 65%, #fffdf0 100%);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 1.2rem 1.4rem;
+      margin: 1.3rem 0 1.9rem;
+      font-size: 0.93rem;
+    }
+
+    .quick-info strong {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--cuke-rind-dark);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 6px;
+    }
+
+    /* Semantic Skill Groups */
+    .skill-group {
+      margin-bottom: 1.3rem;
+    }
+
+    .skill-group-title {
+      font-family: 'Quicksand', 'Nunito', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-ai {
+      background: var(--cuke-rind);
+    }
+
+    .dot-data {
+      background: var(--cuke-fresh);
+    }
+
+    .dot-cloud {
+      background: var(--cuke-blossom);
+      border: 1px solid #e0b326;
     }
 
     .tag-container {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin: 1.5rem 0;
+      gap: 9px;
+      margin-bottom: 0.7rem;
     }
 
     .tag {
-      background: #e8f5e9;
-      color: #2e7d32;
-      padding: 0.6rem 1.2rem;
-      border-radius: 30px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border: 1px solid #c8e6c9;
-      transition: 0.3s;
+      padding: 0.42rem 1rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: all 0.22s ease;
     }
 
-    .tag:hover {
-      background: var(--primary-green);
-      color: white;
-      transform: translateY(-3px);
+    /* Group 1: AI, ML & Optimisation (Cucumber Rind Green) */
+    .tag-ai {
+      background: #dcf5e3;
+      color: #1d5c3a;
+      border: 1.5px solid #a9e0bd;
     }
 
-    /* Research Box Styling */
+    .tag-ai:hover {
+      background: var(--cuke-rind);
+      border-color: var(--cuke-rind);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(67, 168, 107, 0.22);
+    }
+
+    /* Group 2: Programming & Data (Cucumber Flesh Mint) */
+    .tag-data {
+      background: #f2fcf4;
+      color: #2d6a49;
+      border: 1.5px solid #cfead8;
+    }
+
+    .tag-data:hover {
+      background: var(--cuke-fresh);
+      border-color: var(--cuke-fresh);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(111, 209, 148, 0.24);
+    }
+
+    /* Group 3: Cloud, Backend & Systems (Cucumber Blossom Yellow) */
+    .tag-cloud {
+      background: #fffbe6;
+      color: #6b5608;
+      border: 1.5px solid #f4df8d;
+    }
+
+    .tag-cloud:hover {
+      background: var(--cuke-blossom);
+      border-color: #eab820;
+      color: #4a3a00;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(234, 184, 32, 0.22);
+    }
+
+    /* Research Highlight Box */
     .research-box {
-      background: var(--accent-gray);
-      border: 1.5px solid #dcdde1;
-      padding: 2.5rem;
-      border-radius: 12px;
-      margin-top: 2rem;
+      background: linear-gradient(180deg, #f7fef8 0%, #ffffff 100%);
+      border: 2px solid #c9ebd6;
+      padding: 2.2rem 2rem 1.8rem;
+      border-radius: 22px;
+      margin-top: 1.6rem;
       position: relative;
+      box-shadow: 0 8px 20px rgba(67, 168, 107, 0.06);
     }
+
     .research-box::before {
-      content: "RESEARCH VISION";
+      content: "MASTER'S RESEARCH · IN PROGRESS";
       position: absolute;
-      top: -12px;
+      top: -14px;
       left: 20px;
-      background: #27ae60;
-      color: white;
-      padding: 2px 15px;
-      font-size: 0.75rem;
-      font-weight: bold;
-      border-radius: 4px;
+      background: var(--cuke-blossom);
+      color: #544000;
+      padding: 4px 14px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      border-radius: 999px;
+      border: 1.5px solid #f0c642;
+      box-shadow: 0 3px 8px rgba(230, 168, 0, 0.16);
     }
+
+    .academic-title {
+      font-family: 'Quicksand', 'Nunito', sans-serif;
+      font-size: 1.28rem;
+      color: var(--cuke-rind-dark);
+      font-weight: 700;
+      margin: 0 0 0.75rem;
+    }
+
     .abstract-text {
       font-style: italic;
-      color: #57606f;
-      border-left: 3px solid #ced6e0;
-      padding-left: 1.5rem;
-      margin: 1.5rem 0;
-    }
-    .academic-title {
-      font-size: 1.4rem;
-      color: var(--deep-forest);
-      font-weight: 700;
-      margin-top: 0;
+      color: var(--text-muted);
+      background: var(--cuke-flesh);
+      border-left: 4px solid var(--cuke-fresh);
+      border-radius: 0 12px 12px 0;
+      padding: 0.85rem 1.15rem;
+      margin: 0.8rem 0 1.2rem;
+      font-size: 0.95rem;
     }
 
     .feature-list {
       list-style: none;
       padding: 0;
-    }
-    .feature-list li {
-      margin-bottom: 0.8rem;
-    }
-    .feature-list li::before {
-      content: "✓";
-      color: var(--primary-green);
-      font-weight: bold;
-      margin-right: 10px;
+      margin: 0.6rem 0 0;
     }
 
-    .contact-grid {
+    .feature-list li {
+      position: relative;
+      padding-left: 26px;
+      margin-bottom: 0.65rem;
+      font-size: 0.95rem;
+    }
+
+    .feature-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 5px;
+      width: 17px;
+      height: 17px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10.5' fill='%2343a86b'/%3E%3Ccircle cx='12' cy='12' r='8' fill='%23eafce9'/%3E%3Ccircle cx='12' cy='8.5' r='1.3' fill='%23ffd859'/%3E%3Ccircle cx='9' cy='14' r='1.3' fill='%23ffd859'/%3E%3Ccircle cx='15' cy='14' r='1.3' fill='%23ffd859'/%3E%3C/svg%3E");
+    }
+
+    /* Project Cards */
+    .project-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
       gap: 20px;
-      margin-top: 20px;
+      margin-top: 1.2rem;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      border-top: 5px solid var(--cuke-fresh);
+      border-radius: 22px;
+      padding: 1.55rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--cuke-fresh);
+      box-shadow: 0 12px 26px rgba(67, 168, 107, 0.12);
+      transform: translateY(-4px);
+    }
+
+    .project-meta {
+      display: inline-block;
+      background: var(--cuke-flesh);
+      color: var(--cuke-rind-dark);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+      margin-bottom: 0.55rem;
+    }
+
+    .project-card h3 {
+      font-family: 'Quicksand', 'Nunito', sans-serif;
+      margin: 0 0 0.6rem;
+      font-size: 1.14rem;
+      color: var(--cuke-rind-dark);
+      line-height: 1.38;
+    }
+
+    .project-card p {
+      margin: 0 0 1rem;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .project-metrics {
+      background: #fffdf0;
+      border: 1px solid #f4e6a8;
+      border-radius: 14px;
+      padding: 0.7rem 0.95rem;
+      font-size: 0.85rem;
+      color: #5b5332;
+      margin-bottom: 1rem;
+    }
+
+    .project-metrics strong {
+      color: var(--cuke-rind-dark);
+    }
+
+    .mini-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 1rem;
+    }
+
+    .mini-tag {
+      background: #f1faf3;
+      color: #2f6b48;
+      border: 1px solid #d5eee0;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      align-self: flex-start;
+      background: var(--cuke-flesh);
+      color: var(--cuke-rind-dark);
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .project-link:hover {
+      background: var(--cuke-rind);
+      color: #ffffff;
+      text-decoration: none;
+      transform: translateX(3px);
+    }
+
+    /* Background Cards */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 1rem;
+    }
+
+    .info-card {
+      background: var(--card-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 1.4rem 1.55rem;
+      font-size: 0.93rem;
+    }
+
+    .info-card h3 {
+      font-family: 'Quicksand', 'Nunito', sans-serif;
+      margin: 0 0 0.55rem;
+      font-size: 1.08rem;
+      color: var(--cuke-rind-dark);
+    }
+
+    a {
+      color: var(--cuke-rind);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    a:hover {
+      text-decoration: underline;
     }
 
     footer {
       text-align: center;
-      padding: 3rem;
-      color: #7f8c8d;
+      padding: 1.5rem 1rem 3rem;
+      color: var(--text-muted);
       font-size: 0.9rem;
+      font-weight: 600;
     }
 
-    a {
-      color: var(--primary-green);
-      text-decoration: none;
-      font-weight: bold;
-    }
-    a:hover {
-      text-decoration: underline;
+    @media (max-width: 640px) {
+      header {
+        padding: 3.4rem 1.2rem 5.5rem;
+      }
+      header h1 {
+        font-size: 2.15rem;
+      }
+      header .subtitle {
+        font-size: 1.05rem;
+      }
+      main {
+        margin: -2.8rem 1rem 3rem;
+        padding: 1.8rem 1.3rem;
+        border-radius: 22px;
+      }
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -174,82 +550,247 @@
 
 <header>
   <h1>Naomi Murachi</h1>
-  <p>Aspiring AI & Cloud Engineer | Specializing in Smart Land Use & Sustainable Agriculture</p>
+  <p class="subtitle">Applied AI &amp; Cloud Engineer | Master of AI for Land Use</p>
+  <p class="location">Christchurch, New Zealand · Japanese (Native) &amp; English</p>
+
+  <div class="header-links">
+    <a class="header-btn" href="https://www.linkedin.com/in/naomi-murachi-78607a39/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a class="header-btn" href="https://github.com/Naomi-Murachi-1174092" target="_blank" rel="noopener noreferrer">GitHub (AI Projects)</a>
+    <a class="header-btn" href="https://github.com/naomuhibu" target="_blank" rel="noopener noreferrer">GitHub (Software)</a>
+    <a class="header-btn" href="https://naomuhibu5.wordpress.com" target="_blank" rel="noopener noreferrer">Blog</a>
+  </div>
+
+  <svg class="header-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,36 C240,80 480,0 720,40 C960,80 1200,12 1440,42 L1440,80 L0,80 Z" fill="#f5fdf6" />
+  </svg>
 </header>
 
-<section>
+<main>
   <h2>About Me</h2>
   <p>
-    I am a researcher and developer dedicated to the <strong>Master of Artificial Intelligence for Land Use</strong>. 
-    By synthesizing <strong>IoT sensor control (C/C++)</strong>, <strong>Computer Vision (Python)</strong>, 
-    and <strong>Real-time Visualization (Unity)</strong>, I build systems that allow us to "hear the voice of the soil."
+    I am an <strong>Applied AI and Cloud Engineer</strong> currently completing a <strong>Master of Artificial Intelligence for Land Use</strong> at Lincoln University, building on my qualifications in Cloud Engineering and Software Development from Yoobee College. I design, implement, and critically evaluate practical AI systems—spanning predictive modelling, computer vision, retrieval-augmented generation (RAG), and constrained multi-objective optimisation—to support real-world agricultural, environmental, and land-use decision-making.
   </p>
   <p>
-    My work focuses on <strong>Multi-Sensory AI</strong>—optimizing agricultural production through data-driven insights 
-    visualized in Digital Twins, ensuring sustainable land use for future generations.
+    My engineering approach prioritises <strong>reliability, physical plausibility, and explainability</strong> over black-box accuracy alone. Across my projects, I emphasise leak-free data pipelines, explainable AI (XAI) diagnostics, deterministic safety guardrails, and reproducible evaluation.
   </p>
 
-  <h2>Technical Arsenal</h2>
-  <div class="tag-container">
-    <span class="tag">Python (Machine Learning/AI)</span>
-    <span class="tag">C / C++ (Hardware & IoT)</span>
-    <span class="tag">C# (Unity & Digital Twins)</span>
-    <span class="tag">AWS / Azure Cloud</span>
-    <span class="tag">Sound Design & Spatial Audio</span>
-    <span class="tag">Linux System Admin</span>
-    <span class="tag">HTML / JavaScript</span>
+  <div class="quick-info">
+    <div>
+      <strong>Education</strong><br />
+      Master of AI for Land Use (Lincoln University, 2026–2027)<br />
+      Cloud Engineering &amp; Software Dev (Yoobee College)
+    </div>
+    <div>
+      <strong>Core Focus</strong><br />
+      Applied ML/DL, Trustworthy AI &amp; Evaluation, Spatio-Temporal Modelling, Optimisation, Cloud (AWS/Azure)
+    </div>
+    <div>
+      <strong>Location &amp; Languages</strong><br />
+      Christchurch, New Zealand<br />
+      Japanese (Native) · English
+    </div>
   </div>
 
-<h2>Thesis Prototype</h2>
+  <h2>Technical Skills</h2>
+
+  <div class="skill-group">
+    <div class="skill-group-title"><span class="skill-dot dot-ai"></span>AI, Machine Learning &amp; Optimisation</div>
+    <div class="tag-container">
+      <span class="tag tag-ai">PyTorch</span>
+      <span class="tag tag-ai">TensorFlow / Keras</span>
+      <span class="tag tag-ai">scikit-learn</span>
+      <span class="tag tag-ai">Computer Vision (CNN, ResNet50, EfficientNet)</span>
+      <span class="tag tag-ai">Generative AI &amp; Hybrid RAG (cVAE, FAISS, BM25)</span>
+      <span class="tag tag-ai">Explainable AI (Integrated Gradients, Permutation Importance)</span>
+      <span class="tag tag-ai">Multi-Objective Optimisation (NSGA-II, OR-Tools)</span>
+      <span class="tag tag-ai">Reinforcement Learning (Q-learning, SARSA)</span>
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <div class="skill-group-title"><span class="skill-dot dot-data"></span>Programming &amp; Data Engineering</div>
+    <div class="tag-container">
+      <span class="tag tag-data">Python</span>
+      <span class="tag tag-data">SQL</span>
+      <span class="tag tag-data">C#</span>
+      <span class="tag tag-data">C / C++</span>
+      <span class="tag tag-data">JavaScript / HTML / CSS</span>
+      <span class="tag tag-data">pandas / NumPy / SciPy</span>
+      <span class="tag tag-data">Git / GitHub</span>
+      <span class="tag tag-data">Jupyter</span>
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <div class="skill-group-title"><span class="skill-dot dot-cloud"></span>Cloud, Backend &amp; Engineering Systems</div>
+    <div class="tag-container">
+      <span class="tag tag-cloud">AWS</span>
+      <span class="tag tag-cloud">Microsoft Azure</span>
+      <span class="tag tag-cloud">REST APIs</span>
+      <span class="tag tag-cloud">Geo-Django REST Framework</span>
+      <span class="tag tag-cloud">Linux</span>
+      <span class="tag tag-cloud">Reproducible ML Pipelines</span>
+    </div>
+  </div>
+
+  <h2>Current Master's Research</h2>
   <div class="research-box">
-    <h3 class="academic-title">Autonomous Hardware Control and Multi-Sensory Anomaly Detection in Precision Agriculture</h3>
+    <h3 class="academic-title">Spatio-Temporal Clustering Based on Neural Jump-Diffusion Point Processes (NJDTPP)</h3>
     <p class="abstract-text">
-      "Integrating Edge AI, Acoustic Sensor Networks, and 3D Digital Twins to automate greenhouse environments and maximize Land Use Efficiency."
+      Investigating a generative machine learning approach to cluster asynchronous spatio-temporal seismic sequences in the Taupō Volcanic Zone (TVZ), New Zealand, and benchmarking it against density-based baselines.
     </p>
-    
-    <p><strong>Research Objectives:</strong></p>
     <ul class="feature-list">
-      <li><strong>Multi-Modal Anomaly Detection:</strong> Fusing spatial audio (microphone arrays) and depth-sensing vision to identify equipment anomalies and crop health issues in real-time.</li>
-      <li><strong>Autonomous Hardware Control:</strong> Implementing edge-based microcontrollers for self-regulating fail-safes (e.g., autonomous ventilation) to minimize farmer physical load.</li>
-      <li><strong>Immersive Digital Twins:</strong> Utilizing Unity-based 3D visualization and Spatial Audio feedback to provide an intuitive, remote greenhouse monitoring interface.</li>
-      <li><strong>Cloud-Native Scalability:</strong> Designing a low-latency, multi-cloud architecture for robust regional agricultural deployment and resource optimization.</li>
+      <li><strong>Methodological Adaptation:</strong> Extending NJDTPP (origin time and regional event types) to derive spatio-temporal clusters from the TVZ earthquake catalogue.</li>
+      <li><strong>Comparative Benchmarking:</strong> Evaluating discovered clusters against DBSCAN and HDBSCAN baselines and assessing seismological plausibility.</li>
+      <li><strong>Anomaly Identification:</strong> Analysing unassigned seismic events across methods to detect abnormal earthquake activity.</li>
     </ul>
-    
-    <p><small><em>Phase 1 of 10-Year Vision / Master of AI for Land Use Research (2026-2027)</em></small></p>
   </div>
 
-<div class="research-box">
-    <h3 class="academic-title">Sustainable Residential Land Use: Multi-Agent Autonomous Smart Homes</h3>
-    <p class="abstract-text">
-      "Leveraging Multi-Agent Systems, Acoustic-Visual Sensor Fusion, and 3D Digital Twins to automate residential environments and optimize energy consumption."
-    </p>
-    
-    <p><strong>Research Objectives:</strong></p>
-    <ul class="feature-list">
-      <li><strong>Multi-Agent Coordination:</strong> Developing autonomous AI agents that seamlessly communicate to manage HVAC, appliances, and security based on real-time resident context.</li>
-      <li><strong>Privacy-Preserving Context Awareness:</strong> Utilizing OAK-D-Lite for skeletal pose estimation (fall detection) and microphone arrays for acoustic anomaly recognition without recording raw visual/audio data.</li>
-      <li><strong>Immersive 3D Interfaces:</strong> Creating a Unity-based Digital Twin of the home for intuitive remote management, enhanced by spatial audio alerts.</li>
-      <li><strong>Energy Optimization:</strong> Minimizing energy waste through predictive climate and lighting control, directly contributing to sustainable urban infrastructure.</li>
-    </ul>
-    
-    <p><small><em>Phase 1 of 10-Year Vision / Master of AI for Land Use Research (2026-2027)</em></small></p>
+  <h2>Featured AI &amp; Engineering Projects</h2>
+  <div class="project-grid">
+
+    <article class="project-card">
+      <div>
+        <div class="project-meta">Generative AI · Hybrid RAG · AI Auditing</div>
+        <h3>Scenario-Based Stress Testing of a Frost Advisory Assistant</h3>
+        <p>
+          Combined a severity-conditioned Variational Autoencoder (cVAE) trained on 26 years of NIWA Canterbury weather data with an authority-labelled Hybrid RAG pipeline (BM25 + FAISS + Qwen2.5-1.5B-Instruct) for horticulture regulatory guidance. Built deterministic physical validation gates, authority-level labelling, and audited automated evaluation flaws.
+        </p>
+        <div class="project-metrics">
+          <strong>Key Outcomes:</strong> 98.9% physical plausibility (pre-gate) · Hybrid Recall@5 = 0.933 (MRR 0.900) · Manual failure audit uncovered quote-level &amp; abstention-detector edge cases.
+        </div>
+        <div class="mini-tags">
+          <span class="mini-tag">PyTorch</span>
+          <span class="mini-tag">cVAE</span>
+          <span class="mini-tag">FAISS + BM25</span>
+          <span class="mini-tag">Transformers</span>
+          <span class="mini-tag">Docling</span>
+        </div>
+      </div>
+      <a class="project-link" href="https://github.com/Naomi-Murachi-1174092/1174092-COMP662A3" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+    </article>
+
+    <article class="project-card">
+      <div>
+        <div class="project-meta">Spatio-Temporal Deep Learning · XAI</div>
+        <h3>Canterbury 7-Day Temperature Forecasting (GNN + RNN)</h3>
+        <p>
+          Benchmarked a single-layer GRU baseline against a spatio-temporal GCNConv + GRU architecture across five Canterbury weather stations using geographic adjacency matrices. Applied Feature/Station Ablation, Permutation Importance, and Integrated Gradients to diagnose model behaviour.
+        </p>
+        <div class="project-metrics">
+          <strong>Key Insights:</strong> Spatial message-passing improved coastal-plain forecasts while XAI revealed topographical over-smoothing in mountainous areas and directional Foehn wind limitations.
+        </div>
+        <div class="mini-tags">
+          <span class="mini-tag">TensorFlow / Keras</span>
+          <span class="mini-tag">Spektral (GNN)</span>
+          <span class="mini-tag">GRU</span>
+          <span class="mini-tag">Integrated Gradients</span>
+        </div>
+      </div>
+      <a class="project-link" href="https://github.com/Naomi-Murachi-1174092/1174092_TempForecasting_Project3" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+    </article>
+
+    <article class="project-card">
+      <div>
+        <div class="project-meta">Multi-Objective Optimisation · Decision Support</div>
+        <h3>Constrained Land-Use Allocation (NSGA-II &amp; OR-Tools)</h3>
+        <p>
+          Implemented constrained NSGA-II (feasibility-based tournament selection, fast non-dominated sorting, crowding distance) across 2,000 land cells (30×30 m) to balance economic use and environmental preservation under strict budget and forest-cover constraints, validated against OR-Tools bounds.
+        </p>
+        <div class="project-metrics">
+          <strong>Key Highlights:</strong> Explicit constraint-violation handling (budget + cover preservation) · Reproducible evaluation across population sizes and generations.
+        </div>
+        <div class="mini-tags">
+          <span class="mini-tag">PyTorch</span>
+          <span class="mini-tag">NSGA-II</span>
+          <span class="mini-tag">Google OR-Tools</span>
+          <span class="mini-tag">Pareto Analysis</span>
+        </div>
+      </div>
+      <a class="project-link" href="https://github.com/Naomi-Murachi-1174092/1174092-COMP663A3" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+    </article>
+
+    <article class="project-card">
+      <div>
+        <div class="project-meta">Computer Vision · Transfer Learning</div>
+        <h3>Indigenous Kahikatea Tree Canopy Classification</h3>
+        <p>
+          Developed and compared a lightweight Custom CNN against frozen-base ResNet50 and EfficientNetB0 models to identify indigenous Kahikatea tree canopies in aerial imagery. Identified and eliminated a padding-induced dark-background bias during exploratory data analysis.
+        </p>
+        <div class="project-metrics">
+          <strong>Key Outcomes:</strong> ResNet50 achieved 0.95 ROC AUC, 0.87 F1-score, and 0.31 Log Loss on unseen test data under leak-free TFRecord splits.
+        </div>
+        <div class="mini-tags">
+          <span class="mini-tag">TensorFlow</span>
+          <span class="mini-tag">ResNet50</span>
+          <span class="mini-tag">EfficientNetB0</span>
+          <span class="mini-tag">OpenCV</span>
+        </div>
+      </div>
+      <a class="project-link" href="https://github.com/Naomi-Murachi-1174092/1174092_Kahikatea_Project2" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+    </article>
+
+    <article class="project-card">
+      <div>
+        <div class="project-meta">Tabular Deep Learning · Soil Health</div>
+        <h3>Soil Organic Carbon Prediction across New Zealand (Eco Vision)</h3>
+        <p>
+          Predicted Soil Organic Carbon (SOC) from 5,000 New Zealand records combining terrain, climate, and soil physical/chemical attributes. Prioritised architectural simplicity and numerical stability using log-transformed skewed predictors, leak-free scaling, L2 regularisation, and gradient clipping.
+        </p>
+        <div class="project-metrics">
+          <strong>Key Outcomes:</strong> Streamlined 1-hidden-layer (4-neuron) MLP achieved R² = 0.804 (RMSE 4.312, MAE 3.421), outperforming deeper unstable baselines.
+        </div>
+        <div class="mini-tags">
+          <span class="mini-tag">TensorFlow / Keras</span>
+          <span class="mini-tag">Keras Tuner</span>
+          <span class="mini-tag">scikit-learn</span>
+          <span class="mini-tag">Feature Engineering</span>
+        </div>
+      </div>
+      <a class="project-link" href="https://github.com/Naomi-Murachi-1174092/1174092_EcoVision_Project1" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+    </article>
+
+    <article class="project-card">
+      <div>
+        <div class="project-meta">Reinforcement Learning &amp; Backend Engineering</div>
+        <h3>RL Policy Transfer &amp; Earlier Software Systems</h3>
+        <p>
+          Implemented multi-seed tabular Q-learning and SARSA with exponential epsilon decay to evaluate policy transfer under regime changes. Complemented by earlier software engineering work including a real-time <strong>Earthquake Monitor System</strong> (Geo-Django REST Framework) and C#/C++ team applications.
+        </p>
+        <div class="project-metrics">
+          <strong>Reproducibility &amp; Breadth:</strong> Multi-seed RL evaluation (NumPy/pandas) + REST API backend development and cross-functional team collaboration.
+        </div>
+        <div class="mini-tags">
+          <span class="mini-tag">Q-learning / SARSA</span>
+          <span class="mini-tag">Geo-Django REST</span>
+          <span class="mini-tag">C# / C++</span>
+          <span class="mini-tag">Team Dev</span>
+        </div>
+      </div>
+      <a class="project-link" href="https://github.com/Naomi-Murachi-1174092/1174092-COMP663A4" target="_blank" rel="noopener noreferrer">View RL Project on GitHub →</a>
+    </article>
+
   </div>
 
-  <h2>Contact & Collaboration</h2>
-  <div class="contact-grid">
-    <div>
-      <strong>GitHub</strong><br>
-      <a href="https://github.com/naomuhibu">naomuhibu</a>
+  <h2>Background &amp; Beyond Engineering</h2>
+  <div class="two-col">
+    <div class="info-card">
+      <h3>Education &amp; Software Foundations</h3>
+      <p style="margin: 0;">
+        Prior to specialising in AI for Land Use at Lincoln University, I completed software development and cloud engineering studies at Yoobee College—building real-time web APIs (Geo-Django), desktop systems (Qt / C++), and interactive C# team projects (including Unity AI enemy systems). This foundation helps me bridge research models and maintainable software.
+      </p>
     </div>
-    <div>
-      <strong>My Blog</strong><br>
-      <a href="https://naomuhibu5.wordpress.com">wordpress site</a>
+    <div class="info-card">
+      <h3>Music, Food &amp; Community</h3>
+      <p style="margin: 0;">
+        Outside engineering, I am passionate about music (playing African djembe and piano, inspired by artists like Robert Glasper, Jacob Collier, and Yebba) and culinary arts—having earned NZ Chefs Association Gold Awards in 2014. I enjoy connecting with diverse communities across Aotearoa New Zealand through music, food, and travel.
+      </p>
     </div>
   </div>
-</section>
+</main>
 
 <footer>
-  © 2026 Naomi Murachi | Innovating Agriculture through AI & Design
+  &copy; 2026 Naomi Murachi · Applied AI &amp; Cloud Engineering · Christchurch, New Zealand
 </footer>
 
 </body>
